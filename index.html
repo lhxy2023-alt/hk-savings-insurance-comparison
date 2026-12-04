@@ -6,6 +6,21 @@
 .doc-card{display:flex;align-items:center;gap:19px;padding:20px;min-width:0}.doc-cover{flex:0 0 clamp(76px,9vw,112px)}.doc-cover img{display:block;width:100%;height:auto;max-height:154px;object-fit:contain;box-shadow:0 2px 7px #233b2920;border:1px solid var(--line)}.doc-info{flex:1;min-width:0}.doc-info h3{margin:2px 0 9px}.doc-row{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding:6px 0;font-size:14px}.doc-row>a:first-child{font-weight:650}.doc-row span,.doc-save,.doc-source{font-size:12px;color:var(--mute)}.doc-save{margin-left:auto}.doc-source{margin-top:4px}
 @media(max-width:540px){.doc-card{gap:14px;padding:15px}.doc-cover{flex-basis:75px}.doc-info h3{font-size:20px}.doc-row{padding:7px 0}nav button{white-space:nowrap;font-size:clamp(12px,3.5vw,14px)}}
 .bundle-inputs {align-items:flex-end;gap:14px 22px}
+#sun-benefits{scroll-margin-top:14px;margin:32px 0}
+.benefit-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.benefit-panel{min-width:0;border:1px solid var(--line);border-radius:9px;background:#fffef8;padding:18px}
+.benefit-panel h3{margin:0 0 10px;font-size:20px}
+.benefit-panel>p:not(.sub){margin:0 0 10px}
+.benefit-panel label{font-size:13px;color:var(--mute)}
+.benefit-panel select{max-width:100%;padding:5px 6px;margin-bottom:10px}
+.benefit-panel table{white-space:normal;table-layout:fixed;margin-bottom:10px}
+.benefit-panel th,.benefit-panel td{text-align:right;padding:8px 6px}
+.benefit-panel th:first-child{text-align:left;width:40%}
+.benefit-panel tbody th{font-weight:550;border-bottom:1px solid var(--line)}
+.benefit-panel small{display:block;font-weight:400;color:var(--mute)}
+.benefit-panel td[id^=sun-floor]{font-weight:700;color:var(--green);font-size:18px}
+.benefit-sources .links{display:flex;gap:8px 16px;flex-wrap:wrap}
+@media(max-width:760px){.benefit-pair{grid-template-columns:1fr}.benefit-panel{padding:14px}}
 .bundle-inputs input {width:150px}
 .bundle-table th[scope=row]{background:transparent;color:var(--ink);font-size:14px;text-align:left}
 .bundle-table small{display:block;color:var(--mute);font-size:11px;font-weight:400}
@@ -39,6 +54,7 @@
 <section id="critical" class="page" hidden aria-labelledby="bundle-title">
   <div class="sectionhead"><h2 id="bundle-title">给女儿配重疾险，同买能多省多少？</h2><span>2026 年 12 月 4 日　·　<a href="family-analysis.pdf" target="_blank" rel="noopener">打开完整分析 PDF ↗</a></span></div>
   <p class="lead">储蓄险固定为每年 50,000 美元、缴 5 年。以下假设同一位家长持有两张保单，女儿是重疾险受保人。输入她的重疾险报价，即可比较分别购买和组合购买之间的差额。</p>
+  <p><a href="#sun-benefits">查看永明危疾家康在 20 岁、25 岁时的赔偿与退保价值 ↓</a></p>
   <div class="settings bundle-inputs">
     <label>重疾险年基本保费（美元）<input type="number" id="ciPremium" min="0.01" step="0.01" inputmode="decimal" value="3000" aria-describedby="ciHint ciError"></label>
     <label>重疾险原有保额（美元）<select id="ciAmount"><option value="high">50,000 或以上</option><option value="low">低于 50,000</option></select></label>
@@ -57,6 +73,42 @@
   <div class="sectionhead"><h2>六款重疾险怎么选</h2><span>5 岁已出生儿童适用的代表计划</span></div>
   <p class="lead">先看最担心的疾病在什么年龄、达到什么程度可以赔，再用同一保额的报价比较保费。对 5 岁孩子，首 10 年的额外保额只覆盖到约 15 岁，首 15 年覆盖到约 20 岁；预算还要给储蓄险缴清后的重疾险续费留出空间。</p>
   <div id="ciCards" class="cards"></div>
+  <section id="sun-benefits" aria-labelledby="sun-benefits-heading">
+    <div class="sectionhead"><h2 id="sun-benefits-heading">永明危疾家康保 · 20 岁与 25 岁的保单利益</h2></div>
+    <p class="lead">女孩 5 岁投保，基本保额 50,000 美元，按年缴费、缴足 10 年。假设保单一直有效，此前没有理赔、减保、贷款或其他账户结余，只计基本计划。以下分别看当时首次确诊合资格重疾，以及当时仍然健康、选择全额退保两种情况。</p>
+    <p class="noteBox">普通重疾的保证赔偿下限在两个年龄都是 <strong>50,000 美元</strong>。目前找到的官方女孩案例采用 720,000 港元保额、20 年缴费。与本例相符的利益说明尚未取得，因此暂缺各年的红利金额和保证退保现金价值。</p>
+    <div class="benefit-pair">
+      <section class="benefit-panel" aria-labelledby="sun-claim-heading">
+        <h3 id="sun-claim-heading">当年首次确诊重疾</h3>
+        <label for="sun-diagnosis">确诊情形</label>
+        <select id="sun-diagnosis"><option value="other">普通重疾（非癌症）</option><option value="cancer">癌症（特定癌症以外）</option><option value="specified">特定癌症（如白血病）</option></select>
+        <table aria-label="首次重疾赔偿，单位美元"><thead><tr><th scope="col">金额（美元）</th><th scope="col">20 岁<small>第 15 年末</small></th><th scope="col">25 岁<small>第 20 年末</small></th></tr></thead>
+          <tbody><tr><th scope="row">保证赔偿下限</th><td id="sun-floor-15">50,000</td><td id="sun-floor-20">50,000</td></tr>
+          <tr><th scope="row">非保证<small>特别红利面值</small></th><td>待计划书</td><td>待计划书</td></tr>
+          <tr><th scope="row">含红利赔偿</th><td colspan="2">确切金额待计划书</td></tr></tbody></table>
+        <p class="sub" id="sun-claim-note" aria-live="polite">20 岁和 25 岁都已过首 10 年的额外保障期。两个年龄的基本危疾赔偿各取「50,000 美元加当年特别红利面值」和「基本计划累积已缴保费」中较高者。</p>
+      </section>
+      <section class="benefit-panel" aria-labelledby="sun-surrender-heading">
+        <h3 id="sun-surrender-heading">一直无理赔，当年退保</h3>
+        <p>全额退保时领取现金价值，保单保障随即终止。</p>
+        <table aria-label="无理赔全额退保价值，单位美元"><thead><tr><th scope="col">金额（美元）</th><th scope="col">20 岁<small>第 15 年末</small></th><th scope="col">25 岁<small>第 20 年末</small></th></tr></thead>
+          <tbody><tr><th scope="row">保证<small>退保现金价值</small></th><td>待计划书</td><td>待计划书</td></tr>
+          <tr><th scope="row">非保证<small>特别红利现金价值</small></th><td>待计划书</td><td>待计划书</td></tr>
+          <tr><th scope="row">退保合计</th><td colspan="2">两项相加，待计划书</td></tr></tbody></table>
+        <p class="sub">如计划在她 20 岁或 25 岁动用教育金，应看这一栏。特别红利的现金价值可能与同年理赔用的面值不同；两种情形的金额不能相加。</p>
+      </section>
+    </div>
+    <details class="ledger benefit-sources"><summary>核对原文及所需计划书页</summary>
+      <p>永明产品册可直接跳到对应 PDF 页。</p><div class="links">
+      <a data-pdf="sun-ci" href="https://www.sunlife.com.hk/content/dam/sunlife/regional/hong-kong/documents/SunHealth-LovePromise_PB_SC.pdf#page=20" target="_blank" rel="noopener">5 岁女孩案例 · 第 20 页 ↗</a>
+      <a data-pdf="sun-ci" href="https://www.sunlife.com.hk/content/dam/sunlife/regional/hong-kong/documents/SunHealth-LovePromise_PB_SC.pdf#page=23" target="_blank" rel="noopener">首次危疾赔偿 · 第 23 页 ↗</a>
+      <a data-pdf="sun-ci" href="https://www.sunlife.com.hk/content/dam/sunlife/regional/hong-kong/documents/SunHealth-LovePromise_PB_SC.pdf#page=24" target="_blank" rel="noopener">癌症额外保障 · 第 24 页 ↗</a>
+      <a data-pdf="sun-ci" href="https://www.sunlife.com.hk/content/dam/sunlife/regional/hong-kong/documents/SunHealth-LovePromise_PB_SC.pdf#page=15" target="_blank" rel="noopener">两种红利价值 · 第 15 页 ↗</a>
+      <a data-pdf="sun-ci" href="https://www.sunlife.com.hk/content/dam/sunlife/regional/hong-kong/documents/SunHealth-LovePromise_PB_SC.pdf#page=21" target="_blank" rel="noopener">退保价值 · 第 21 页 ↗</a></div>
+      <p>向永明索取「5 岁女性、美元基本保额 50,000、年缴 10 年、不附加其他保障、从未索偿」的利益说明。除投保资料页外，需要第 15、20 保单年度末的危疾赔偿明细和退保价值明细，其中须分别列出特别红利面值、保证现金价值和特别红利现金价值。</p>
+      <a href="https://www.sunlife.com.hk/zh-hans/insurance/health/critical-illness/sunhealth-lovepromise/" target="_blank" rel="noopener">永明产品页及顾问联系入口 ↗</a>
+    </details>
+  </section>
   <div class="sectionhead"><h2>按这个家庭的需求筛选</h2></div>
   <div class="choiceCard"><h3>储蓄险由家长受保，重疾险保女儿</h3><p>优先比较同一位家长做两单持有人便可参与的方案。友邦和永明的指定重疾险保额达到 5 万美元时均加码 1,500 美元，前者冲抵储蓄险续费，后者抵重疾险保费。周大福另须两单受保人相同，维持家长和女儿分开受保时，可保留单买重疾险的两个月回赠。</p></div>
   <div class="choiceCard"><h3>关注儿童期的一次赔付，还是成年后的多次赔付？</h3><p>关注儿童疾病，可先对照永明、周大福对具体病种的给付比例、年龄和上限。担心癌症复发或长期治疗，可比较宏利、太保、友邦和万通对再次确诊、持续治疗及间隔期的要求。计划书最好同时列出首次赔款及赔款后还剩多少保额。</p></div>
@@ -296,7 +348,7 @@ function buildCriticalCards() {
     const promo = (info.promo || p.promo).split('#')[0] + '#page=' + info.promoPage;
     const manual = info.pdf || info.book;
     const manualAttr = CI_ATTACHMENTS.includes(p.id+'-ci') ? 'data-pdf="'+p.id+'-ci"' : '';
-    const extra = p.id === 'man' ? '<a target="_blank" rel="noopener" href="'+info.book+'">宏利产品页 ↗</a>' : '';
+    const extra = p.id === 'man' ? '<a target="_blank" rel="noopener" href="'+info.book+'">宏利产品页 ↗</a>' : p.id === 'sun' ? '<a href="#sun-benefits">20 岁、25 岁保单利益 ↓</a>' : '';
     return '<article class="card ci-card"><span class="co">'+p.co+' · '+p.name+'</span><h3>'+info.name+'</h3><p>'+info.feature+'</p><p><strong>组合优惠</strong>　'+info.offer+'</p><details><summary>投保条件与生效时间</summary><p>'+info.terms+'</p></details><div class="links"><a '+manualAttr+' target="_blank" rel="noopener" href="'+manual+'">重疾产品册 ↗</a><a data-pdf="'+termsId+'" target="_blank" rel="noopener" href="'+promo+'">'+(p.id==='cp'?'当季活动条款':'组合优惠条款')+' · 第 '+info.promoPage+' 页 ↗</a><a target="_blank" rel="noopener" href="'+promo+'">保险公司活动原文 ↗</a>'+extra+'</div></article>';
   }).join('');
 }
@@ -341,12 +393,28 @@ function renderBundle() {
   $('ciFamilyNote').textContent = (sameInsured ? '两张保单均保女儿，周大福的同一受保人条件满足。' : '储蓄险保家长、重疾险保女儿，周大福少一个月组合回赠；合资格的重疾单买回赠仍可享。') + (threshold ? '在目前保额档，友邦和永明的组合金额都按储蓄年保费计算，改变重疾年保费不会改变这两笔回赠。' : '目前重疾保额低于 5 万美元，友邦和永明的这项组合加码均不适用。');
 }
 buildCriticalCards();
+const sunClaimScenarios = {
+  other: [50000, 50000, $('sun-claim-note').textContent],
+  cancer: [50000, 75000, '在满足危疾定义的前提下，20 岁按基本危疾保障给付。已达保单条款所指 25 岁并符合丰盛岁月癌症保障时，加赔原有保额的 50%（25,000 美元）。本例假设同一受保人的此项终身上限尚未使用。'],
+  specified: [75000, 100000, '符合条款定义的白血病、淋巴瘤、脑癌或骨癌，可另赔 25,000 美元。已达条款所指 25 岁并同时符合丰盛岁月癌症保障时，再加 25,000 美元。本例假设有关额外保障均可全额给付。']
+};
+$('sun-diagnosis').addEventListener('change', event => {
+  const [year15, year20, note] = sunClaimScenarios[event.target.value];
+  $('sun-floor-15').textContent = fmt(year15);
+  $('sun-floor-20').textContent = fmt(year20);
+  $('sun-claim-note').textContent = note;
+});
 renderBundle();
 $('ciPremium').addEventListener('input',renderBundle);
 for (const key of ['ciAmount','ciInsured','ciTerm']) $(key).addEventListener('change',renderBundle);
 
 function openLinkedPage() {
  const id=location.hash.slice(1);
+ if (id === 'sun-benefits') {
+  selectPage('critical');
+  requestAnimationFrame(() => $(id).scrollIntoView({block:'start',behavior:'instant'}));
+  return;
+ }
  const page=document.getElementById(id);
  selectPage(page && page.classList.contains('page') ? id : 'sim');
 }

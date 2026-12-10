@@ -54,6 +54,27 @@
  .duo-table :is(th,td){position:static!important;padding:8px 6px;font-size:12px}
  .duo-table th:first-child{width:23%}
 }
+
+.disease-search{scroll-margin-top:14px;margin-top:26px}
+.disease-controls{align-items:end}
+.disease-controls label:first-child{flex:1;min-width:min(230px,100%)}
+.disease-controls input[type=search]{width:100%;min-width:0;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fffef9;color:var(--ink)}
+.disease-controls button:disabled{opacity:.55;cursor:default}
+.disease-examples,.disease-actions{align-items:center}
+.disease-examples button,.disease-actions button{font-size:12px;padding:4px 9px}
+.disease-search .disease-table th:first-child{width:21%}
+.disease-benefit strong{color:var(--green)}
+.disease-benefit p{margin:3px 0;line-height:1.45}
+.disease-benefit a,.disease-payment{font-size:12px}
+.disease-benefit .disease-note,.disease-unlisted{color:var(--mute)}
+.disease-payment{margin:5px 0}
+.disease-benefit+.disease-benefit{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.disease-benefit a{display:inline-block;margin-top:3px}
+.disease-actions a{font-size:14px}
+@media(max-width:540px){
+ .disease-controls label:first-child{flex:1 0 100%}
+ .disease-search .disease-table th:first-child{width:22%}
+}
 </style></head>
 <body><header><div class="wrap mast"><div class="brand"><i aria-hidden="true"></i>家庭财务手记</div><span>港险比较 <b>/</b> 美元保单</span></div></header>
 <main class="wrap"><section class="intro"><div><h1>女儿的长期储蓄</h1><p>从 <strong>5 岁</strong>开始，为 <strong>15–20 年后</strong>的家庭用款做准备。</p></div><div class="contribution"><span>五年名义总保费</span><strong><small>US$</small>250,000</strong><span>每年 50,000 美元 × 5 年</span></div></section>
@@ -133,7 +154,7 @@
 
 <section id="sun-cpic" class="page" hidden aria-labelledby="sun-cpic-title">
   <div class="sectionhead"><h2 id="sun-cpic-title">永明与太保</h2></div>
-  <p class="lead">储蓄险每年缴 <strong>50,000 美元，缴 5 年</strong>。重疾险基本保额 <strong>50,000 美元，缴 10 年</strong>。以下均按逐年缴费。</p>
+  <p class="lead">储蓄险每年缴 <strong>50,000 美元，缴 5 年</strong>。重疾险基本保额 <strong>50,000 美元，缴 10 年</strong>。以下均按逐年缴费。 <a href="#disease-search">按病名查保障和赔付 ↓</a></p>
 
   <div class="sectionhead"><h2>逐年实付与组合回赠</h2></div>
   <div class="tablebox"><table class="duo-table" aria-label="永明与太保逐年实付与组合回赠">
@@ -200,6 +221,54 @@
     <summary>经纪和银保渠道的太保版本有什么差别？</summary>
     <p>经纪渠道为世代悦享 3，银保渠道为金如意（星耀版）。两款功能相近。保证身故赔偿的已缴基本保费基准分别是 105% 和 101%，合资格意外身故的赔偿上限分别为 12.5 万和 25 万美元。<a target="_blank" rel="noopener" href="https://www.cpiclifehk.com.hk/sc/company/lastestNews">太保官方说明</a></p>
   </details>
+
+  <section id="disease-search" class="disease-search" aria-labelledby="disease-search-title">
+  <div class="sectionhead"><h2 id="disease-search-title">按病名查保障和赔付</h2></div>
+  <div class="settings disease-controls" role="search" aria-label="搜索永明与太保重疾病种">
+    <label for="diseaseQuery">病名或手术名称
+      <input id="diseaseQuery" type="search" placeholder="例如：肺纤维化、心梗、ADHD" autocomplete="off" maxlength="60">
+    </label>
+    <label for="diseaseLevel">保障层级
+      <select id="diseaseLevel">
+        <option value="">全部层级</option>
+        <option value="major">严重危疾</option>
+        <option value="early">早期危疾</option>
+        <option value="child">儿童疾病</option>
+      </select>
+    </label>
+    <button type="button" id="diseaseReset">清除筛选</button>
+  </div>
+  <div class="links disease-examples" aria-label="常查病种">
+    <button type="button" data-disease="肺纤维化">肺纤维化</button>
+    <button type="button" data-disease="中风">中风</button>
+    <button type="button" data-disease="原位癌">原位癌</button>
+    <button type="button" data-disease="白血病">白血病</button>
+    <button type="button" data-disease="自闭症">自闭症</button>
+  </div>
+  <p class="sub">金额按 5 万美元基本保额举例。手册未单列时，需核对是否适用其他项目。同一病种的诊断、程度、年龄及等待期以签发保单为准。</p>
+  <p id="diseaseStatus" class="sub" role="status" aria-live="polite"></p>
+  <div id="diseaseTable" class="tablebox"><table class="duo-table disease-table" aria-label="永明与太保病种、保障层级和赔付">
+    <thead><tr><th scope="col">病种</th><th scope="col">永明 · 危疾家康</th><th scope="col">太保 · 常安心</th></tr></thead>
+    <tbody id="diseaseRows"></tbody>
+  </table></div>
+  <p id="diseaseEmpty" class="noteBox" hidden>未找到匹配病种。可以换用简称，或把程度、年龄和手术名称分开查。</p>
+  <div class="links disease-actions">
+    <button type="button" id="diseaseMore" hidden>显示更多病种</button>
+    <a href="#ask">在港险助手按病名提问 →</a>
+  </div>
+  <details class="ledger">
+    <summary>查看病种范围和赔付规则出处</summary>
+    <p>永明手册列 64 项严重危疾、62 项早期危疾、32 项儿童疾病。太保手册列 72 项严重危疾、53 项早期危疾、14 项严重儿童疾病。相近病名汇在同一行，各公司的原始列项分别显示。</p>
+    <div class="links">
+      <a data-pdf="sun-ci" href="https://www.sunlife.com.hk/content/dam/sunlife/regional/hong-kong/documents/SunHealth-LovePromise_PB_SC.pdf#page=25" target="_blank" rel="noopener">永明病种表</a>
+      <a data-pdf="sun-ci" href="https://www.sunlife.com.hk/content/dam/sunlife/regional/hong-kong/documents/SunHealth-LovePromise_PB_SC.pdf#page=23" target="_blank" rel="noopener">永明赔偿一览</a>
+      <a data-pdf="cp-ci" href="https://oss-hklifecms.cpiclifehk.com.hk/prd/product/At-Ease/20260616161202/At%20Ease_Product%20Brochure_TC.pdf#page=6" target="_blank" rel="noopener">太保病种表</a>
+      <a data-pdf="cp-ci" href="https://oss-hklifecms.cpiclifehk.com.hk/prd/product/At-Ease/20260616161202/At%20Ease_Product%20Brochure_TC.pdf#page=15" target="_blank" rel="noopener">太保赔偿一览</a>
+      <a href="https://hklife-cms-oss-prd.oss-cn-hongkong.aliyuncs.com/prd/productType/20260731164855/At%20Ease%20-%20Coverage%20Booster%20Benefit_202608_TC.pdf" target="_blank" rel="noopener">太保加倍保障修订</a>
+    </div>
+  </details>
+</section>
+
 
   <div class="sectionhead"><h2>重疾条款对照</h2></div>
   <div class="tablebox"><table class="duo-table" aria-label="永明危疾家康与太保常安心条款对照">
@@ -539,10 +608,181 @@ renderBundle();
 $('ciPremium').addEventListener('input',renderBundle);
 for (const key of ['ciAmount','ciInsured','ciTerm']) $(key).addEventListener('change',renderBundle);
 
+function createIllnessIndex(data) {
+  const levels = {
+    major: '严重危疾',
+    early: '早期危疾',
+    child: '儿童疾病',
+    additional: '特定癌症额外保障',
+  };
+  const companies = Object.keys(data.companies);
+  const compact = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{Letter}\p{Number}]/gu, '');
+  const indexed = data.rows.map(row => ({
+    row,
+    terms: [...new Set(row.aliases.map(compact))].filter(Boolean),
+  }));
+
+  function search(query, level = '') {
+    const key = compact(query);
+    return indexed
+      .filter(({row}) => !level || companies.some(company => row[company].some(item => item.level === level)))
+      .map(({row, terms}) => {
+        const score = terms.reduce((best, term) => Math.max(best,
+          key === term ? 3 : term.startsWith(key) ? 2 : term.includes(key) ? 1 : 0
+        ), key ? 0 : 1);
+        return {row, score};
+      })
+      .filter(({score}) => score)
+      .sort((a, b) => b.score - a.score)
+      .map(({row}) => row);
+  }
+
+  function inQuestion(question) {
+    const original = question.normalize('NFKC').toLowerCase();
+    const key = compact(original);
+    const matches = [];
+    for (const {row, terms} of indexed) {
+      for (const term of terms) {
+        // Acronyms require word boundaries, while Chinese terms can appear within a phrase.
+        const isLatin = /^[a-z0-9]+$/.test(term);
+        const start = isLatin
+          ? original.search(new RegExp('(?<![a-z0-9])' + term + '(?![a-z0-9])'))
+          : key.indexOf(term);
+        if (start < 0 || (term.length < 2 && key !== term)) continue;
+        matches.push({row, start: isLatin ? compact(original.slice(0, start)).length : start, size: term.length});
+      }
+    }
+    matches.sort((a, b) => b.size - a.size || a.start - b.start);
+    const selected = [];
+    for (const hit of matches) {
+      if (selected.some(m => m.row.id === hit.row.id || m.start < hit.start + hit.size && hit.start < m.start + m.size)) continue;
+      selected.push(hit);
+    }
+    return selected.sort((a, b) => a.start - b.start).map(({row}) => row);
+  }
+
+  function payment(company, item) {
+    if (item.level === 'additional') return item.note;
+    const base = data.payouts[company][item.level];
+    if (item.rate) {
+      const dollars = new Intl.NumberFormat('en-US').format(item.rate * 500);
+      return '原有保额的 ' + item.rate + '%（5 万美元保额对应 ' + dollars + ' 美元）。' + base;
+    }
+    return base;
+  }
+
+  return {levels, companies, search, inQuestion, payment};
+}
+
+
+const illnessData = {"reviewedOn":"2026-12-10","companies":{"sun":{"name":"永明危疾家康","book":"https://www.sunlife.com.hk/content/dam/sunlife/regional/hong-kong/documents/SunHealth-LovePromise_PB_SC.pdf","payoutPage":23,"listPage":25},"cp":{"name":"太保常安心","book":"https://oss-hklifecms.cpiclifehk.com.hk/prd/product/At-Ease/20260616161202/At%20Ease_Product%20Brochure_TC.pdf","payoutPage":15,"listPage":6,"booster":"https://hklife-cms-oss-prd.oss-cn-hongkong.aliyuncs.com/prd/productType/20260731164855/At%20Ease%20-%20Coverage%20Booster%20Benefit_202608_TC.pdf"}},"totals":{"sun":{"major":64,"early":62,"child":32},"cp":{"major":72,"early":53,"child":14}},"payouts":{"sun":{"major":"首次赔现有保额的 100%。首 10 个保单年度含额外 50%。以 5 万美元原保额、无先前赔付举例，首 10 年为 75,000 美元，之后为 50,000 美元。正式赔额另按特别红利及与累计已缴基本保费取较高者的条款计算。","early":"按原有保额的 25% 给付（5 万美元保额对应 12,500 美元），通常每病一次，并扣减现有保额。","child":"按原有保额的指定比例给付，儿童保障累计最多为原保额 25%（5 万美元保额对应 12,500 美元），已赔款扣减现有保额。"},"cp":{"major":"首次基本赔原保额 100%，加适用终期红利，扣除已赔早期及儿童疾病款。5 万美元保额例，基础首 10 年含加倍为 75,000 美元。获升级时，35 岁或以下投保首 15 年示例为 100,000 美元，36 岁或以上投保首 10 年为 90,000 美元。升级以签发修订文件为准。","early":"按保额 20% 给付（5 万美元保额对应 10,000 美元），早期与严重儿童疾病合计最多 3 次，已赔款从后续重疾赔款扣除。","child":"按保额 20% 给付（5 万美元保额对应 10,000 美元）。严重儿童疾病保障至 18 岁，与早期危疾合计最多 3 次，已赔款从后续重疾赔款扣除。"}},"rows":[{"id":"SM1","name":"癌症","aliases":["癌症","恶性肿瘤","惡性腫瘤","癌病","癌"],"sun":[{"name":"癌","level":"major","page":25,"note":"癌症定义和分期会影响层级。特定癌症可另给付原有保额 50%（25,000 美元），合资格持续治疗每次 25%（12,500 美元）。后续癌症多重赔按条款判断。"}],"cp":[{"name":"癌症","level":"major","page":6,"note":"首次严重癌症保障至 130 岁。首次严重危疾后符合条件的癌症多重赔每次 100%，最多两次，通常至 85 岁，前列腺癌至 75 岁。"}]},{"id":"SM2","name":"转移性脑肿瘤","aliases":["转移性脑肿瘤","轉移性腦腫瘤","脑转移","腦轉移","脑转移瘤","腦轉移瘤","转移性脑癌","轉移性腦癌"],"sun":[{"name":"转移性脑肿瘤","level":"major","page":25,"note":"本项目单列。是否符合特定癌症加额或后续癌症赔付，须核对其各自定义及前次赔案。"}],"cp":[],"note":"太保手册未以此名独立列项。符合其癌症首次赔付或癌症多重赔定义的个案，可以按相应条款申索。"},{"id":"SM3","name":"急性出血坏死性胰腺炎","aliases":["急性出血坏死性胰腺炎","急性出血壞死性胰腺炎","急性出血坏死性胰脏炎","急性出血壞死性胰臟炎","重症急性胰腺炎"],"sun":[{"name":"急性出血坏死性胰脏炎","level":"major","page":25}],"cp":[]},{"id":"SM4","name":"再生障碍性贫血","aliases":["再生障碍性贫血","再生障礙性貧血"],"sun":[{"name":"再生障碍性贫血","level":"major","page":25}],"cp":[{"name":"再生障碍性贫血","level":"major","page":6}]},{"id":"SM5","name":"复发性慢性胰腺炎","aliases":["复发性慢性胰腺炎","複發性慢性胰腺炎","再发性慢性胰脏炎","再發性慢性胰臟炎","反复胰腺炎","反覆胰腺炎"],"sun":[{"name":"复发性慢性胰腺炎","level":"major","page":25}],"cp":[{"name":"再发性慢性胰脏炎","level":"major","page":6}]},{"id":"SM6","name":"末期肝衰竭","aliases":["末期肝衰竭"],"sun":[{"name":"末期肝衰竭","level":"major","page":25}],"cp":[{"name":"末期肝衰竭","level":"major","page":6}]},{"id":"SM7","name":"末期肺病","aliases":["末期肺病"],"sun":[{"name":"末期肺病","level":"major","page":25}],"cp":[{"name":"末期肺病","level":"major","page":6}]},{"id":"SM8","name":"暴发性肝炎","aliases":["暴发性肝炎","暴發性肝炎","暴发性病毒性肝炎","暴發性病毒性肝炎"],"sun":[{"name":"暴发性肝炎","level":"major","page":25}],"cp":[{"name":"暴发性病毒性肝炎","level":"major","page":6}]},{"id":"SM9","name":"肾衰竭","aliases":["肾衰竭","腎衰竭","末期肾病","末期腎病","终末期肾病","終末期腎病","尿毒症","末期肾衰竭","末期腎衰竭"],"sun":[{"name":"肾衰竭","level":"major","page":25}],"cp":[{"name":"末期肾衰竭","level":"major","page":6}]},{"id":"SM10","name":"主要器官移植","aliases":["主要器官移植","重大器官移植","骨髓移植","主要器官或骨髓移植"],"sun":[{"name":"主要器官移植","level":"major","page":25}],"cp":[{"name":"主要器官或骨髓移植","level":"major","page":6}],"note":"太保手册明确列主要器官或骨髓移植。永明列「主要器官移植」，具体移植种类需核对定义。"},{"id":"SM11","name":"囊肿性肾髓病","aliases":["囊肿性肾髓病","囊腫性腎髓病","肾髓质囊肿病","腎髓質囊腫病"],"sun":[{"name":"囊肿性肾髓病","level":"major","page":25}],"cp":[{"name":"肾髓质囊肿病","level":"major","page":6}]},{"id":"SM12","name":"严重克罗恩病","aliases":["严重克罗恩病","嚴重克羅恩病","严重克隆氏症","嚴重克隆氏症","克罗恩病","克羅恩病","克隆氏症"],"sun":[{"name":"严重克隆氏症","level":"major","page":25}],"cp":[{"name":"严重克隆氏症","level":"major","page":6}]},{"id":"SM13","name":"伴有狼疮性肾炎的系统性红斑狼疮","aliases":["伴有狼疮性肾炎的系统性红斑狼疮","伴有狼瘡性腎炎的系統性紅斑狼瘡","系统性红斑狼疮连狼疮性肾炎","系統性紅斑狼瘡連狼瘡性腎炎"],"sun":[{"name":"伴有狼疮性肾炎的系统性红斑狼疮","level":"major","page":25}],"cp":[{"name":"系统性红斑狼疮连狼疮性肾炎","level":"major","page":6}]},{"id":"SM14","name":"系统性硬皮病","aliases":["系统性硬皮病","系統性硬皮病","系统性硬化","系統性硬化"],"sun":[{"name":"系统性硬皮病","level":"major","page":25}],"cp":[{"name":"系统性硬化","level":"major","page":6}]},{"id":"SM15","name":"溃疡性结肠炎","aliases":["溃疡性结肠炎","潰瘍性結腸炎","严重溃疡性结肠炎","嚴重潰瘍性結腸炎"],"sun":[{"name":"溃疡性结肠炎","level":"major","page":25}],"cp":[{"name":"严重溃疡性结肠炎","level":"major","page":6}]},{"id":"SM16","name":"心肌疾病","aliases":["心肌疾病","心肌病"],"sun":[{"name":"心肌疾病","level":"major","page":25}],"cp":[{"name":"心肌病","level":"major","page":6}]},{"id":"SM17","name":"主动脉夹层瘤","aliases":["主动脉夹层瘤","主動脈夾層瘤","夹层主动脉瘤","夾層主動脈瘤"],"sun":[{"name":"主动脉夹层瘤","level":"major","page":25}],"cp":[{"name":"夹层主动脉瘤","level":"major","page":6}]},{"id":"SM18","name":"艾森门格氏症状","aliases":["艾森门格氏症状","艾森門格氏症狀","艾森门格综合症","艾森門格綜合症"],"sun":[{"name":"艾森门格氏症状","level":"major","page":25}],"cp":[{"name":"艾森门格综合症","level":"major","page":6}]},{"id":"SM19","name":"心脏病","aliases":["心脏病","心臟病","心肌梗死","心肌梗塞","心梗","心脏病发作","心臟病發作"],"sun":[{"name":"心脏病","level":"major","page":25,"note":"本手册的严重心脏病按条款诊断。符合条件的新发心脏病可申请三大危疾多重赔。"}],"cp":[{"name":"心脏病","level":"major","page":6,"note":"首次严重危疾赔付后，常安心的多重保障为癌症。"}]},{"id":"SM20","name":"传染性心内膜炎","aliases":["传染性心内膜炎","傳染性心內膜炎","感染性心内膜炎","感染性心內膜炎"],"sun":[{"name":"传染性心内膜炎","level":"major","page":25}],"cp":[{"name":"感染性心内膜炎","level":"major","page":6}]},{"id":"SM21","name":"严重冠状动脉疾病","aliases":["严重冠状动脉疾病","其他严重的冠状动脉疾病","其他嚴重的冠狀動脈疾病","冠心病","冠狀動脈疾病","冠状动脉疾病"],"sun":[{"name":"其他严重的冠状动脉疾病","level":"major","page":25}],"cp":[{"name":"其他严重的冠状动脉疾病","level":"major","page":6}],"note":"本条以严重冠状动脉疾病为条件。冠脉介入及搭桥另有相应项目，应按实际诊断和治疗查阅。"},{"id":"SM22","name":"原发性肺动脉高血压","aliases":["原发性肺动脉高血压","原發性肺動脈高血壓"],"sun":[{"name":"原发性肺动脉高血压","level":"major","page":25}],"cp":[{"name":"原发性肺动脉高血压","level":"major","page":6}]},{"id":"SM23","name":"心瓣切换手术","aliases":["心瓣切换手术","心瓣切換手術","心瓣手术","心瓣手術"],"sun":[{"name":"心瓣切换手术","level":"major","page":25}],"cp":[{"name":"心瓣手术","level":"major","page":6}]},{"id":"SM24","name":"主动脉手术","aliases":["主动脉手术","主動脈手術"],"sun":[{"name":"主动脉手术","level":"major","page":25}],"cp":[{"name":"主动脉手术","level":"major","page":6}]},{"id":"SM25","name":"冠状动脉搭桥手术","aliases":["冠状动脉搭桥手术","冠狀動脈搭橋手術","冠脉搭桥","冠脈搭橋","心脏搭桥","心臟搭橋","冠脉旁路手术","冠脈旁路手術","冠状动脉手术","冠狀動脈手術"],"sun":[{"name":"冠状动脉手术","level":"major","page":25}],"cp":[{"name":"冠状动脉搭桥手术","level":"major","page":6}]},{"id":"SM26","name":"阿尔茨海默病","aliases":["阿尔茨海默病","阿爾茨海默病","阿兹海默病","阿茲海默病","阿尔兹海默","阿爾茲海默","亚尔兹默氏症","亞爾茲默氏症","老年痴呆","老年癡呆","脑退化症","腦退化症","亚尔兹默氏病","亞爾茲默氏病","亚尔兹默氏症╱不可还原之器质脑退化性疾病（认知障碍症）","亞爾茲默氏症╱不可還原之器質腦退化性疾病（認知障礙症）","認知障礙症","认知障碍症","老人痴呆"],"sun":[{"name":"亚尔兹默氏病","level":"major","page":26}],"cp":[{"name":"亚尔兹默氏症╱不可还原之器质脑退化性疾病（认知障碍症）","level":"major","page":6}],"note":"两家严重危疾列项表述不同，早期认知障碍另行查阅。"},{"id":"SM27","name":"肌萎缩性脊髓侧索硬化","aliases":["肌萎缩性脊髓侧索硬化","肌萎縮性脊髓側索硬化","ALS","渐冻症","漸凍症","肌萎缩性脊髓侧索硬化（ALS）","肌萎縮性脊髓側索硬化（ALS）","肌萎缩性脊髓侧索硬化症","肌萎縮性脊髓側索硬化症"],"sun":[{"name":"肌萎缩性脊髓侧索硬化（ALS）","level":"major","page":26}],"cp":[{"name":"肌萎缩性脊髓侧索硬化症","level":"major","page":6}]},{"id":"SM28","name":"植物人","aliases":["植物人"],"sun":[{"name":"植物人","level":"major","page":26}],"cp":[{"name":"植物人","level":"major","page":6}]},{"id":"SM29","name":"细菌感染性脑膜炎","aliases":["细菌感染性脑膜炎","細菌感染性腦膜炎","细菌性脑（脊）膜炎","細菌性腦（脊）膜炎"],"sun":[{"name":"细菌感染性脑膜炎","level":"major","page":26}],"cp":[{"name":"细菌性脑（脊）膜炎","level":"major","page":6}]},{"id":"SM30","name":"良性脑肿瘤","aliases":["良性脑肿瘤","良性腦腫瘤"],"sun":[{"name":"良性脑肿瘤","level":"major","page":26}],"cp":[{"name":"良性脑肿瘤","level":"major","page":6}]},{"id":"SM31","name":"昏迷","aliases":["昏迷"],"sun":[{"name":"昏迷","level":"major","page":26}],"cp":[{"name":"昏迷","level":"major","page":6}]},{"id":"SM32","name":"克雅氏症","aliases":["克雅氏症","克雅二氏症（疯牛病）","克雅二氏症（瘋牛病）"],"sun":[{"name":"克雅氏症","level":"major","page":26}],"cp":[{"name":"克雅二氏症（疯牛病）","level":"major","page":6}]},{"id":"SM33","name":"失聪","aliases":["失聪","失聰"],"sun":[{"name":"失聪","level":"major","page":26}],"cp":[{"name":"失聪","level":"major","page":6}]},{"id":"SM34","name":"脑炎","aliases":["脑炎","腦炎"],"sun":[{"name":"脑炎","level":"major","page":26}],"cp":[{"name":"脑炎","level":"major","page":6}]},{"id":"SM35","name":"偏瘫","aliases":["偏瘫","偏癱"],"sun":[{"name":"偏瘫","level":"major","page":26}],"cp":[{"name":"偏瘫","level":"major","page":6}]},{"id":"SM36","name":"严重头部创伤","aliases":["严重头部创伤","嚴重頭部創傷"],"sun":[{"name":"严重头部创伤","level":"major","page":26}],"cp":[{"name":"严重头部创伤","level":"major","page":6}]},{"id":"SM37","name":"结核脑膜炎","aliases":["结核脑膜炎","結核腦膜炎","结核性脑膜炎","結核性腦膜炎"],"sun":[{"name":"结核脑膜炎","level":"major","page":26}],"cp":[{"name":"结核性脑膜炎","level":"major","page":6}]},{"id":"SM38","name":"运动神经元病症","aliases":["运动神经元病症","運動神經元病症","运动神经元病","運動神經元病"],"sun":[{"name":"运动神经元病症","level":"major","page":26}],"cp":[{"name":"运动神经元病","level":"major","page":6}]},{"id":"SM39","name":"多发性硬化症","aliases":["多发性硬化症","多發性硬化症"],"sun":[{"name":"多发性硬化症","level":"major","page":26}],"cp":[{"name":"多发性硬化症","level":"major","page":6}]},{"id":"SM40","name":"肌肉营养不良症","aliases":["肌肉营养不良症","肌肉營養不良症","肌营养不良症","肌營養不良症"],"sun":[{"name":"肌肉营养不良症","level":"major","page":26}],"cp":[{"name":"肌营养不良症","level":"major","page":6}]},{"id":"SM41","name":"瘫痪","aliases":["瘫痪","癱瘓"],"sun":[{"name":"瘫痪","level":"major","page":26}],"cp":[{"name":"瘫痪","level":"major","page":6}]},{"id":"SM42","name":"帕金森病","aliases":["帕金森病","帕金森","柏金逊病","柏金遜病"],"sun":[{"name":"柏金逊病","level":"major","page":26}],"cp":[{"name":"柏金逊病","level":"major","page":6}]},{"id":"SM43","name":"脊髓灰质炎（小儿麻痹症）","aliases":["脊髓灰质炎（小儿麻痹症）","脊髓灰質炎（小兒麻痹症）","脊髓灰质炎","脊髓灰質炎"],"sun":[{"name":"脊髓灰质炎（小儿麻痹症）","level":"major","page":26}],"cp":[{"name":"脊髓灰质炎","level":"major","page":6}]},{"id":"SM44","name":"延髓性逐渐瘫痪（PBP）","aliases":["延髓性逐渐瘫痪（PBP）","延髓性逐漸癱瘓（PBP）","进行性延髓麻痺症","進行性延髓麻痺症"],"sun":[{"name":"延髓性逐渐瘫痪（PBP）","level":"major","page":26}],"cp":[{"name":"进行性延髓麻痺症","level":"major","page":6}]},{"id":"SM45","name":"进行性核上性麻痹","aliases":["进行性核上性麻痹","進行性核上性麻痹","进行性核上神经痳痺症","進行性核上神經痳痺症"],"sun":[{"name":"进行性核上性麻痹","level":"major","page":26}],"cp":[{"name":"进行性核上神经痳痺症","level":"major","page":6}]},{"id":"SM46","name":"严重重症肌无力","aliases":["严重重症肌无力","嚴重重症肌無力","重症肌无力症","重症肌無力症"],"sun":[{"name":"严重重症肌无力","level":"major","page":26}],"cp":[{"name":"重症肌无力症","level":"major","page":6}]},{"id":"SM47","name":"中风","aliases":["中风","中風","脑卒中","腦卒中","脑梗死","腦梗死","脑梗塞","腦梗塞","脑梗","腦梗","脑出血","腦出血"],"sun":[{"name":"中风","level":"major","page":26,"note":"符合条件的新发中风可申请三大危疾多重赔。已赔中风的后遗症需按合同的新发定义核对。"}],"cp":[{"name":"中风","level":"major","page":6,"note":"首次严重危疾赔付后，常安心的多重保障为癌症。"}]},{"id":"SM48","name":"完全失明","aliases":["完全失明","失明"],"sun":[{"name":"完全失明","level":"major","page":26}],"cp":[{"name":"失明","level":"major","page":6}]},{"id":"SM49","name":"透过输血而感染爱滋病","aliases":["透过输血而感染爱滋病","透過輸血而感染愛滋病","因输血感染人类免疫力缺乏病毒","因輸血感染人類免疫力缺乏病毒"],"sun":[{"name":"透过输血而感染爱滋病","level":"major","page":27}],"cp":[{"name":"因输血感染人类免疫力缺乏病毒","level":"major","page":6}]},{"id":"SM50","name":"慢性肾上腺功能不全（即阿狄森氏病）","aliases":["慢性肾上腺功能不全（即阿狄森氏病）","慢性腎上腺功能不全（即阿狄森氏病）","慢性肾上腺功能不全（阿狄森氏病）","慢性腎上腺功能不全（阿狄森氏病）"],"sun":[{"name":"慢性肾上腺功能不全（即阿狄森氏病）","level":"major","page":27}],"cp":[{"name":"慢性肾上腺功能不全（阿狄森氏病）","level":"major","page":6}]},{"id":"SM51","name":"糖尿病并发症","aliases":["糖尿病并发症","糖尿病併發症","严重糖尿病并发症","嚴重糖尿病併發症"],"sun":[{"name":"糖尿病并发症","level":"major","page":27}],"cp":[],"note":"此项指符合合同定义的并发症。可另查「糖尿病视网膜病变」「儿童胰岛素依赖型糖尿病」。"},{"id":"SM52","name":"伊波拉","aliases":["伊波拉","伊波拉出血热","伊波拉出血熱"],"sun":[{"name":"伊波拉","level":"major","page":27}],"cp":[{"name":"伊波拉出血热","level":"major","page":6}]},{"id":"SM53","name":"象皮病","aliases":["象皮病"],"sun":[{"name":"象皮病","level":"major","page":27}],"cp":[{"name":"象皮病","level":"major","page":6}]},{"id":"SM54","name":"因被他人袭击引致感染人体免疫力缺乏病毒（HIV）","aliases":["因被他人袭击引致感染人体免疫力缺乏病毒（HIV）","因被他人襲擊引致感染人體免疫力缺乏病毒（HIV）","因侵害而感染人类免疫力缺乏病毒","因侵害而感染人類免疫力缺乏病毒"],"sun":[{"name":"因被他人袭击引致感染人体免疫力缺乏病毒（HIV）","level":"major","page":27}],"cp":[{"name":"因侵害而感染人类免疫力缺乏病毒","level":"major","page":6}]},{"id":"SM55","name":"断肢","aliases":["断肢","斷肢","丧失两肢或以上","喪失兩肢或以上"],"sun":[{"name":"断肢","level":"major","page":27}],"cp":[{"name":"丧失两肢或以上","level":"major","page":6}]},{"id":"SM56","name":"失去一肢及一眼","aliases":["失去一肢及一眼","丧失一肢及单目失明","喪失一肢及單目失明"],"sun":[{"name":"失去一肢及一眼","level":"major","page":27}],"cp":[{"name":"丧失一肢及单目失明","level":"major","page":6}]},{"id":"SM57","name":"丧失语言能力","aliases":["丧失语言能力","喪失語言能力"],"sun":[{"name":"丧失语言能力","level":"major","page":27}],"cp":[{"name":"丧失语言能力","level":"major","page":6}]},{"id":"SM58","name":"严重烧伤","aliases":["严重烧伤","嚴重燒傷"],"sun":[{"name":"严重烧伤","level":"major","page":27}],"cp":[{"name":"严重烧伤","level":"major","page":6}]},{"id":"SM59","name":"坏死性筋膜炎","aliases":["坏死性筋膜炎","壞死性筋膜炎"],"sun":[{"name":"坏死性筋膜炎","level":"major","page":27}],"cp":[{"name":"坏死性筋膜炎","level":"major","page":6}]},{"id":"SM60","name":"因职业感染人体免疫力缺乏病毒（HIV）","aliases":["因职业感染人体免疫力缺乏病毒（HIV）","因職業感染人體免疫力缺乏病毒（HIV）","因职业感染人类免疫力缺乏病毒","因職業感染人類免疫力缺乏病毒"],"sun":[{"name":"因职业感染人体免疫力缺乏病毒（HIV）","level":"major","page":27,"note":"保障适用于受保人已届 18 岁或以上。"}],"cp":[{"name":"因职业感染人类免疫力缺乏病毒","level":"major","page":6}]},{"id":"SM61","name":"嗜铬细胞瘤","aliases":["嗜铬细胞瘤","嗜鉻細胞瘤"],"sun":[{"name":"嗜铬细胞瘤","level":"major","page":27}],"cp":[{"name":"嗜铬细胞瘤","level":"major","page":6}]},{"id":"SM62","name":"严重类风湿性关节炎","aliases":["严重类风湿性关节炎","嚴重類風溼性關節炎","类风湿关节炎","類風溼關節炎","类风湿性关节炎","類風溼性關節炎","嚴重類風濕性關節炎"],"sun":[{"name":"严重类风湿性关节炎","level":"major","page":27}],"cp":[{"name":"严重类风湿性关节炎","level":"major","page":6}]},{"id":"SM63","name":"末期疾病","aliases":["末期疾病"],"sun":[{"name":"末期疾病","level":"major","page":27}],"cp":[{"name":"末期疾病","level":"major","page":6}]},{"id":"SM64","name":"不能独立生活","aliases":["不能独立生活","不能獨立生活","无法独立生活","無法獨立生活","失去独立生活能力","失去獨立生活能力"],"sun":[{"name":"不能独立生活","level":"major","page":27,"note":"本项保障至受保人 65 岁。"}],"cp":[{"name":"不能独立生活","level":"major","page":6,"note":"本项为已届 16 至 75 岁期间保障。"}]},{"id":"SE1","name":"原位癌（不包括皮肤原位癌及原位黑色素瘤）","aliases":["原位癌（不包括皮肤原位癌及原位黑色素瘤）","原位癌（不包括皮膚原位癌及原位黑色素瘤）","原位癌"],"sun":[{"name":"原位癌（不包括皮肤原位癌及原位黑色素瘤）","level":"early","page":25,"note":"不同受保器官的原位癌或早期恶性肿瘤合计最多两次，须核对手册所列范围及器官条件。 此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"原位癌","level":"early","page":7,"note":"同一受保器官通常一次，不同受保器官最多两次，计入早期与儿童疾病合计次数。"}]},{"id":"SE2","name":"早期恶性肿瘤","aliases":["早期恶性肿瘤","早期惡性腫瘤","次级严重恶性肿瘤","次級嚴重惡性腫瘤","早期甲状腺乳头状癌","早期甲狀腺乳頭狀癌","早期前列腺癌","早期癌症","甲状腺癌","甲狀腺癌","前列腺癌","早期恶性肿瘤（早期前列腺癌、早期甲状腺乳头状癌及 AJCC 第二期或以上的非黑色瘤皮肤癌）","早期惡性腫瘤（早期前列腺癌、早期甲狀腺乳頭狀癌及 AJCC 第二期或以上的非黑色瘤皮膚癌）"],"sun":[{"name":"早期恶性肿瘤（早期前列腺癌、早期甲状腺乳头状癌及 AJCC 第二期或以上的非黑色瘤皮肤癌）","level":"early","page":25,"note":"不同受保器官的原位癌或早期恶性肿瘤合计最多两次。手册仅列明特定早期恶性肿瘤。 此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"次级严重恶性肿瘤","level":"early","page":7}],"note":"以诊断分期区分严重癌症与早期恶性肿瘤。同一病名可能按不同层级给付。"},{"id":"SE3","name":"非重型再生障碍性贫血","aliases":["非重型再生障碍性贫血","非重型再生障礙性貧血","再生障碍性贫血","再生障礙性貧血"],"sun":[{"name":"非重型再生障碍性贫血","level":"early","page":25}],"cp":[{"name":"再生障碍性贫血","level":"early","page":7}]},{"id":"SE4","name":"肝脏手术","aliases":["肝脏手术","肝臟手術"],"sun":[{"name":"肝脏手术","level":"early","page":25}],"cp":[{"name":"肝脏手术","level":"early","page":7}]},{"id":"SE5","name":"肝炎伴肝硬化","aliases":["肝炎伴肝硬化","肝炎连肝硬化","肝炎連肝硬化"],"sun":[{"name":"肝炎伴肝硬化","level":"early","page":25,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"肝炎连肝硬化","level":"early","page":7}]},{"id":"SE6","name":"慢性自体免疫肝炎","aliases":["慢性自体免疫肝炎","慢性自體免疫肝炎"],"sun":[{"name":"慢性自体免疫肝炎","level":"early","page":25,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[]},{"id":"SE7","name":"肺纤维化相关","aliases":["肺纤维化相关","肺纖維化相關","肺纤维化","肺纖維化","肺部纤维化","肺部纖維化","间质性肺病","間質性肺病","严重肺纤维化","嚴重肺纖維化","间质性纤维化的肺病","間質性纖維化的肺病","肺间质纤维化","肺間質纖維化"],"sun":[{"name":"间质性纤维化的肺病","level":"early","page":25}],"cp":[{"name":"严重肺纤维化","level":"major","page":6}],"note":"永明和太保列项的严重程度不同。两家另列「末期肺病」，须按实际诊断及条款核对。"},{"id":"SE8","name":"移除单肺手术","aliases":["移除单肺手术","移除單肺手術","单肺切除手术","單肺切除手術"],"sun":[{"name":"移除单肺手术","level":"early","page":25}],"cp":[{"name":"单肺切除手术","level":"early","page":7}]},{"id":"SE9","name":"胆道再造术","aliases":["胆道再造术","膽道再造術","胆道重建手术","膽道重建手術"],"sun":[{"name":"胆道再造术","level":"early","page":25}],"cp":[{"name":"胆道重建手术","level":"early","page":7}]},{"id":"SE10","name":"次级严重肾病","aliases":["次级严重肾病","次級嚴重腎病","次级严重肾衰竭","次級嚴重腎衰竭"],"sun":[{"name":"次级严重肾病","level":"early","page":25}],"cp":[{"name":"次级严重肾衰竭","level":"early","page":7}]},{"id":"SE11","name":"主要器官移植（轮候名单上的轮候者）","aliases":["主要器官移植（轮候名单上的轮候者）","主要器官移植（輪候名單上的輪候者）","主要器官移植（于轮候册名单上）","主要器官移植（於輪候冊名單上）"],"sun":[{"name":"主要器官移植（轮候名单上的轮候者）","level":"early","page":25}],"cp":[{"name":"主要器官移植（于轮候册名单上）","level":"early","page":7}]},{"id":"SE12","name":"中度严重克隆氏症","aliases":["中度严重克隆氏症","中度嚴重克隆氏症"],"sun":[{"name":"中度严重克隆氏症","level":"early","page":25}],"cp":[]},{"id":"SE13","name":"次级严重系统性红斑狼疮","aliases":["次级严重系统性红斑狼疮","次級嚴重系統性紅斑狼瘡"],"sun":[{"name":"次级严重系统性红斑狼疮","level":"early","page":25}],"cp":[{"name":"次级严重系统性红斑狼疮","level":"early","page":7}]},{"id":"SE14","name":"早期系统性硬皮病","aliases":["早期系统性硬皮病","早期系統性硬皮病"],"sun":[{"name":"早期系统性硬皮病","level":"early","page":25}],"cp":[]},{"id":"SE15","name":"中度严重溃疡性结肠炎","aliases":["中度严重溃疡性结肠炎","中度嚴重潰瘍性結腸炎"],"sun":[{"name":"中度严重溃疡性结肠炎","level":"early","page":25}],"cp":[]},{"id":"SE16","name":"早期心肌病","aliases":["早期心肌病","次级严重心肌病","次級嚴重心肌病"],"sun":[{"name":"早期心肌病","level":"early","page":25}],"cp":[{"name":"次级严重心肌病","level":"early","page":7}]},{"id":"SE17","name":"腔静脉过滤器植入","aliases":["腔静脉过滤器植入","腔靜脈過濾器植入","植入静脉过滤器","植入靜脈過濾器"],"sun":[{"name":"腔静脉过滤器植入","level":"early","page":25}],"cp":[{"name":"植入静脉过滤器","level":"early","page":7}]},{"id":"SE18","name":"心包切除术","aliases":["心包切除术","心包切除術","心包切除手术","心包切除手術"],"sun":[{"name":"心包切除术","level":"early","page":25}],"cp":[{"name":"心包切除手术","level":"early","page":7}]},{"id":"SE19","name":"植入心脏起搏器或除颤器","aliases":["植入心脏起搏器或除颤器","植入心臟起搏器或除顫器","心脏起搏器","心臟起搏器","除颤器","除顫器","除纤颤器","除纖顫器","心脏起搏器或除颤器植入","心臟起搏器或除顫器植入","永久性植入心脏除纤颤器","永久性植入心臟除纖顫器","永久性植入心脏起搏器","永久性植入心臟起搏器"],"sun":[{"name":"心脏起搏器或除颤器植入","level":"early","page":25,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"永久性植入心脏除纤颤器","level":"early","page":7},{"name":"永久性植入心脏起搏器","level":"early","page":7}]},{"id":"SE20","name":"次级严重传染性心内膜炎","aliases":["次级严重传染性心内膜炎","次級嚴重傳染性心內膜炎","次级严重感染性心内膜炎","次級嚴重感染性心內膜炎"],"sun":[{"name":"次级严重传染性心内膜炎","level":"early","page":25}],"cp":[{"name":"次级严重感染性心内膜炎","level":"early","page":7}]},{"id":"SE21","name":"周围动脉疾病的血管介入治疗","aliases":["周围动脉疾病的血管介入治疗","周圍動脈疾病的血管介入治療","周边动脉疾病之血管介入治疗","周邊動脈疾病之血管介入治療"],"sun":[{"name":"周围动脉疾病的血管介入治疗","level":"early","page":25,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"周边动脉疾病之血管介入治疗","level":"early","page":7}]},{"id":"SE22","name":"心瓣膜疾病的次级创伤性治疗","aliases":["心瓣膜疾病的次级创伤性治疗","心瓣膜疾病的次級創傷性治療","经血管内心脏瓣膜介入","經血管內心臟瓣膜介入"],"sun":[{"name":"心瓣膜疾病的次级创伤性治疗","level":"early","page":25}],"cp":[{"name":"经血管内心脏瓣膜介入","level":"early","page":7}]},{"id":"SE23","name":"主动脉疾病或主动脉瘤的血管介入治疗","aliases":["主动脉疾病或主动脉瘤的血管介入治疗","主動脈疾病或主動脈瘤的血管介入治療","主动脉疾病的血管介入治疗或主动脉瘤","主動脈疾病的血管介入治療或主動脈瘤"],"sun":[{"name":"主动脉疾病或主动脉瘤的血管介入治疗","level":"early","page":25,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"主动脉疾病的血管介入治疗或主动脉瘤","level":"early","page":7}]},{"id":"SE24","name":"微创性直接冠状动脉搭桥术","aliases":["微创性直接冠状动脉搭桥术","微創性直接冠狀動脈搭橋術","微创进行直接的冠状动脉搭桥手术","微創進行直接的冠狀動脈搭橋手術"],"sun":[{"name":"微创性直接冠状动脉搭桥术","level":"early","page":25,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"微创进行直接的冠状动脉搭桥手术","level":"early","page":7}]},{"id":"SE25","name":"冠状动脉介入治疗","aliases":["冠状动脉介入治疗","冠狀動脈介入治療","放支架","支架","心脏支架","心臟支架","冠脉支架","冠脈支架","通波仔","冠脉介入","冠脈介入","PCI","血管成形术及其他冠状动脉之创伤性治疗法","血管成形術及其他冠狀動脈之創傷性治療法","血管成形术及其他冠状动脉疾病之创伤性疗法","血管成形術及其他冠狀動脈疾病之創傷性療法"],"sun":[{"name":"血管成形术及其他冠状动脉之创伤性治疗法","level":"early","page":25,"note":"此项最多可索偿两次。 此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"血管成形术及其他冠状动脉疾病之创伤性疗法","level":"early","page":7}]},{"id":"SE26","name":"脑动脉瘤手术或介入","aliases":["脑动脉瘤手术或介入","腦動脈瘤手術或介入","脑动脉瘤","腦動脈瘤","颅内动脉瘤","顱內動脈瘤","须作手术之脑动脉瘤","須作手術之腦動脈瘤","脑动脉瘤的开颅手术治疗","腦動脈瘤的開顱手術治療","脑动脉瘤的血管介入治疗","腦動脈瘤的血管介入治療"],"sun":[{"name":"须作手术之脑动脉瘤","level":"early","page":26}],"cp":[{"name":"脑动脉瘤的开颅手术治疗","level":"early","page":7},{"name":"脑动脉瘤的血管介入治疗","level":"early","page":7}]},{"id":"SE27","name":"早期肌萎缩性侧索硬化症（ALS）","aliases":["早期肌萎缩性侧索硬化症（ALS）","早期肌萎縮性側索硬化症（ALS）"],"sun":[{"name":"早期肌萎缩性侧索硬化症（ALS）","level":"early","page":26}],"cp":[]},{"id":"SE28","name":"脑硬膜下血肿手术","aliases":["脑硬膜下血肿手术","腦硬膜下血腫手術"],"sun":[{"name":"脑硬膜下血肿手术","level":"early","page":26}],"cp":[{"name":"脑硬膜下血肿手术","level":"early","page":7}]},{"id":"SE29","name":"次级严重细菌性脑膜炎","aliases":["次级严重细菌性脑膜炎","次級嚴重細菌性腦膜炎","次级严重细菌性脑（脊）膜炎","次級嚴重細菌性腦（脊）膜炎"],"sun":[{"name":"次级严重细菌性脑膜炎","level":"early","page":26}],"cp":[{"name":"次级严重细菌性脑（脊）膜炎","level":"early","page":7}]},{"id":"SE30","name":"脑垂体肿瘤切除手术","aliases":["脑垂体肿瘤切除手术","腦垂體腫瘤切除手術","脑下垂体肿瘤切除手术","腦下垂體腫瘤切除手術"],"sun":[{"name":"脑垂体肿瘤切除手术","level":"early","page":26}],"cp":[{"name":"脑下垂体肿瘤切除手术","level":"early","page":7}]},{"id":"SE31","name":"次级严重昏迷","aliases":["次级严重昏迷","次級嚴重昏迷"],"sun":[{"name":"次级严重昏迷","level":"early","page":26}],"cp":[{"name":"次级严重昏迷","level":"early","page":7}]},{"id":"SE32","name":"耳蜗植入术","aliases":["耳蜗植入术","耳蝸植入術","植入人工耳蜗手术","植入人工耳蝸手術"],"sun":[{"name":"耳蜗植入术","level":"early","page":26}],"cp":[{"name":"植入人工耳蜗手术","level":"early","page":7}]},{"id":"SE33","name":"单耳失聪","aliases":["单耳失聪","單耳失聰"],"sun":[{"name":"单耳失聪","level":"early","page":26}],"cp":[{"name":"单耳失聪","level":"early","page":7}]},{"id":"SE34","name":"次级严重脑炎","aliases":["次级严重脑炎","次級嚴重腦炎"],"sun":[{"name":"次级严重脑炎","level":"early","page":26}],"cp":[{"name":"次级严重脑炎","level":"early","page":7}]},{"id":"SE35","name":"中度严重脑部损伤","aliases":["中度严重脑部损伤","中度嚴重腦部損傷","次级严重头部创伤","次級嚴重頭部創傷"],"sun":[{"name":"中度严重脑部损伤","level":"early","page":26}],"cp":[{"name":"次级严重头部创伤","level":"early","page":7}]},{"id":"SE36","name":"脑分流器植入术","aliases":["脑分流器植入术","腦分流器植入術","植入大脑内分流器","植入大腦內分流器"],"sun":[{"name":"脑分流器植入术","level":"early","page":26}],"cp":[{"name":"植入大脑内分流器","level":"early","page":7}]},{"id":"SE37","name":"次级严重结核性脑膜炎","aliases":["次级严重结核性脑膜炎","次級嚴重結核性腦膜炎"],"sun":[{"name":"次级严重结核性脑膜炎","level":"early","page":26}],"cp":[]},{"id":"SE38","name":"早期运动神经元病","aliases":["早期运动神经元病","早期運動神經元病"],"sun":[{"name":"早期运动神经元病","level":"early","page":26}],"cp":[]},{"id":"SE39","name":"中度严重肌肉营养不良症","aliases":["中度严重肌肉营养不良症","中度嚴重肌肉營養不良症","次级严重肌营养不良症","次級嚴重肌營養不良症"],"sun":[{"name":"中度严重肌肉营养不良症","level":"early","page":26,"note":"在已届 5 岁后首次确诊才符合本项年龄条件。"}],"cp":[{"name":"次级严重肌营养不良症","level":"early","page":7}]},{"id":"SE40","name":"中度严重瘫痪","aliases":["中度严重瘫痪","中度嚴重癱瘓","一肢瘫痪","一肢癱瘓"],"sun":[{"name":"中度严重瘫痪","level":"early","page":26}],"cp":[{"name":"一肢瘫痪","level":"early","page":7}]},{"id":"SE41","name":"中度或次级严重帕金森病","aliases":["中度或次级严重帕金森病","中度或次級嚴重帕金森病","中度帕金森","次级严重帕金森","次級嚴重帕金森","中度严重柏金逊病","中度嚴重柏金遜病","次级严重柏金逊病","次級嚴重柏金遜病"],"sun":[{"name":"中度严重柏金逊病","level":"early","page":26}],"cp":[{"name":"次级严重柏金逊病","level":"early","page":7}]},{"id":"SE42","name":"中度严重脊髓灰质炎","aliases":["中度严重脊髓灰质炎","中度嚴重脊髓灰質炎"],"sun":[{"name":"中度严重脊髓灰质炎","level":"early","page":26}],"cp":[]},{"id":"SE43","name":"早期进行性延髓麻痹症","aliases":["早期进行性延髓麻痹症","早期進行性延髓麻痹症"],"sun":[{"name":"早期进行性延髓麻痹症","level":"early","page":26}],"cp":[]},{"id":"SE44","name":"早期进行性核上神经麻痹症","aliases":["早期进行性核上神经麻痹症","早期進行性核上神經麻痹症"],"sun":[{"name":"早期进行性核上神经麻痹症","level":"early","page":26}],"cp":[]},{"id":"SE45","name":"颈动脉成形术及其他颈动脉手术","aliases":["颈动脉成形术及其他颈动脉手术","頸動脈成形術及其他頸動脈手術","颈动脉手术","頸動脈手術"],"sun":[{"name":"颈动脉成形术及其他颈动脉手术","level":"early","page":26,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"颈动脉手术","level":"early","page":7}]},{"id":"SE46","name":"单目失明","aliases":["单目失明","單目失明"],"sun":[{"name":"单目失明","level":"early","page":26}],"cp":[{"name":"单目失明","level":"early","page":7}]},{"id":"SE47","name":"青光眼外科手术治疗","aliases":["青光眼外科手术治疗","青光眼外科手術治療"],"sun":[{"name":"青光眼外科手术治疗","level":"early","page":26}],"cp":[]},{"id":"SE48","name":"严重精神病","aliases":["严重精神病","嚴重精神病"],"sun":[{"name":"严重精神病","level":"early","page":26}],"cp":[{"name":"严重精神病","level":"early","page":7}]},{"id":"SE49","name":"肾上腺腺瘤的肾上腺切除术","aliases":["肾上腺腺瘤的肾上腺切除术","腎上腺腺瘤的腎上腺切除術","因肾上腺腺瘤的肾上腺切除术","因腎上腺腺瘤的腎上腺切除術"],"sun":[{"name":"肾上腺腺瘤的肾上腺切除术","level":"early","page":27}],"cp":[{"name":"因肾上腺腺瘤的肾上腺切除术","level":"early","page":7}]},{"id":"SE50","name":"糖尿病引致的肾脏病变","aliases":["糖尿病引致的肾脏病变","糖尿病引致的腎臟病變"],"sun":[{"name":"糖尿病引致的肾脏病变","level":"early","page":27,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[]},{"id":"SE51","name":"糖尿病视网膜病变","aliases":["糖尿病视网膜病变","糖尿病視網膜病變","糖网病","糖網病","糖尿病引致的视网膜病变","糖尿病引致的視網膜病變"],"sun":[{"name":"糖尿病引致的视网膜病变","level":"early","page":27,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"糖尿病视网膜病变","level":"early","page":7}]},{"id":"SE52","name":"妊娠糖尿病","aliases":["妊娠糖尿病"],"sun":[{"name":"妊娠糖尿病","level":"early","page":27,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[]},{"id":"SE53","name":"失去单肢","aliases":["失去单肢","失去單肢","丧失一肢","喪失一肢"],"sun":[{"name":"失去单肢","level":"early","page":27}],"cp":[{"name":"丧失一肢","level":"early","page":7}]},{"id":"SE54","name":"因声带麻痹导致丧失说话能力","aliases":["因声带麻痹导致丧失说话能力","因聲帶麻痹導致喪失說話能力"],"sun":[{"name":"因声带麻痹导致丧失说话能力","level":"early","page":27}],"cp":[]},{"id":"SE55","name":"意外所致的脸部烧伤","aliases":["意外所致的脸部烧伤","意外所致的臉部燒傷","意外引致的脸部烧伤","意外引致的臉部燒傷"],"sun":[{"name":"意外所致的脸部烧伤","level":"early","page":27}],"cp":[{"name":"意外引致的脸部烧伤","level":"early","page":7}]},{"id":"SE56","name":"意外引致的次级严重身体烧伤","aliases":["意外引致的次级严重身体烧伤","意外引致的次級嚴重身體燒傷"],"sun":[{"name":"意外引致的次级严重身体烧伤","level":"early","page":27}],"cp":[{"name":"意外引致的次级严重身体烧伤","level":"early","page":7}]},{"id":"SE57","name":"中度严重类风湿性关节炎","aliases":["中度严重类风湿性关节炎","中度嚴重類風溼性關節炎"],"sun":[{"name":"中度严重类风湿性关节炎","level":"early","page":27}],"cp":[]},{"id":"SE58","name":"意外引起脊椎骨折","aliases":["意外引起脊椎骨折"],"sun":[{"name":"意外引起脊椎骨折","level":"early","page":27,"note":"保障年龄为已届 65 至 85 岁。"}],"cp":[]},{"id":"SE59","name":"因意外受伤而接受面部重建手术","aliases":["因意外受伤而接受面部重建手术","因意外受傷而接受面部重建手術","意外受伤所需的面容重建手术","意外受傷所需的面容重建手術"],"sun":[{"name":"因意外受伤而接受面部重建手术","level":"early","page":27,"note":"此项的每次赔偿另有 50,000 美元上限。"}],"cp":[{"name":"意外受伤所需的面容重建手术","level":"early","page":7}]},{"id":"SE60","name":"严重中枢神经性睡眠窒息症或混合性睡眠窒息症","aliases":["严重中枢神经性睡眠窒息症或混合性睡眠窒息症","嚴重中樞神經性睡眠窒息症或混合性睡眠窒息症"],"sun":[{"name":"严重中枢神经性睡眠窒息症或混合性睡眠窒息症","level":"early","page":27}],"cp":[]},{"id":"SE61","name":"严重阻塞性睡眠呼吸暂停窒息症","aliases":["严重阻塞性睡眠呼吸暂停窒息症","嚴重阻塞性睡眠呼吸暫停窒息症"],"sun":[{"name":"严重阻塞性睡眠呼吸暂停窒息症","level":"early","page":27}],"cp":[]},{"id":"SE62","name":"严重骨质疏松症并骨折","aliases":["严重骨质疏松症并骨折","嚴重骨質疏鬆症併骨折","骨质疏松症连骨折","骨質疏鬆症連骨折"],"sun":[{"name":"严重骨质疏松症并骨折","level":"early","page":27,"note":"保障至 70 岁，该项每次最高为 15,000 美元，仍按适用的保额比例给付。"}],"cp":[{"name":"骨质疏松症连骨折","level":"early","page":7,"note":"本项保障至受保人 70 岁。"}]},{"id":"SC1","name":"A型血友病及B型血友病","aliases":["A型血友病及B型血友病","严重血友病（甲型血友病及乙型血友病）","嚴重血友病（甲型血友病及乙型血友病）"],"sun":[{"name":"A型血友病及B型血友病","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"严重血友病（甲型血友病及乙型血友病）","level":"child","page":7}]},{"id":"SC2","name":"儿童亨廷顿舞蹈症","aliases":["儿童亨廷顿舞蹈症","兒童亨廷頓舞蹈症"],"sun":[{"name":"儿童亨廷顿舞蹈症","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"儿童亨廷顿舞蹈症","level":"child","page":7}]},{"id":"SC3","name":"成骨不全症","aliases":["成骨不全症","成骨不全症第三型"],"sun":[{"name":"成骨不全症","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"成骨不全症第三型","level":"child","page":7}]},{"id":"SC4","name":"斯蒂尔病","aliases":["斯蒂尔病","斯蒂爾病"],"sun":[{"name":"斯蒂尔病","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"斯蒂尔病","level":"child","page":7}]},{"id":"SC5","name":"特发性脊柱侧弯手术","aliases":["特发性脊柱侧弯手术","特發性脊柱側彎手術"],"sun":[{"name":"特发性脊柱侧弯手术","level":"child","page":6,"rate":10,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC6","name":"先天性巨结肠的手术","aliases":["先天性巨结肠的手术","先天性巨結腸的手術"],"sun":[{"name":"先天性巨结肠的手术","level":"child","page":6,"rate":10,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC7","name":"肠套叠手术","aliases":["肠套叠手术","腸套疊手術"],"sun":[{"name":"肠套叠手术","level":"child","page":6,"rate":10,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC8","name":"幽门狭窄手术","aliases":["幽门狭窄手术","幽門狹窄手術"],"sun":[{"name":"幽门狭窄手术","level":"child","page":6,"rate":10,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC9","name":"一型青少年脊髓性肌肉萎缩症","aliases":["一型青少年脊髓性肌肉萎缩症","一型青少年脊髓性肌肉萎縮症","第一型儿童脊髓肌萎缩","第一型兒童脊髓肌萎縮"],"sun":[{"name":"一型青少年脊髓性肌肉萎缩症","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"第一型儿童脊髓肌萎缩","level":"child","page":7}]},{"id":"SC10","name":"注意缺陷多动障碍","aliases":["注意缺陷多动障碍","注意缺陷多動障礙","注意力缺陷多动障碍","注意力缺陷多動障礙","多动症","多動症","ADHD","注意力不足","专注力不足╱过度活跃症（ADHD）","專注力不足╱過度活躍症（ADHD）"],"sun":[{"name":"专注力不足╱过度活跃症（ADHD）","level":"child","page":6,"rate":5,"note":"本项等候期为 180 日。"}],"cp":[]},{"id":"SC11","name":"因疾病或意外受伤导致智力受损","aliases":["因疾病或意外受伤导致智力受损","因疾病或意外受傷導致智力受損","由疾病或受伤引致的智力障碍","由疾病或受傷引致的智力障礙"],"sun":[{"name":"因疾病或意外受伤导致智力受损","level":"child","page":6,"rate":25,"note":"本项保障年龄为 4 至 17 岁。本项等候期为 90 日。"}],"cp":[{"name":"由疾病或受伤引致的智力障碍","level":"child","page":7}]},{"id":"SC12","name":"语言障碍","aliases":["语言障碍","語言障礙"],"sun":[{"name":"语言障碍","level":"child","page":6,"rate":5,"note":"本项等候期为 180 日。"}],"cp":[]},{"id":"SC13","name":"自闭症","aliases":["自闭症","自閉症","孤独症","孤獨症","自闭症谱系障碍","自閉症譜系障礙","ASD","次级严重自闭症","次級嚴重自閉症","严重自闭症","嚴重自閉症"],"sun":[{"name":"次级严重自闭症","level":"child","page":6,"rate":5,"note":"本项保障年龄为 3 至 17 岁。本项等候期为 180 日。"},{"name":"严重自闭症","level":"child","page":6,"rate":25,"note":"本项保障年龄为 5 至 17 岁。本项等候期为 90 日。"}],"cp":[{"name":"自闭症","level":"child","page":7}],"note":"永明按次级严重与严重分两档。太保列儿童自闭症，须按各自定义和年龄核对。"},{"id":"SC15","name":"特殊学习障碍","aliases":["特殊学习障碍","特殊學習障礙"],"sun":[{"name":"特殊学习障碍","level":"child","page":6,"rate":5,"note":"本项等候期为 180 日。"}],"cp":[]},{"id":"SC16","name":"刻板性运动障碍","aliases":["刻板性运动障碍","刻板性運動障礙"],"sun":[{"name":"刻板性运动障碍","level":"child","page":6,"rate":5,"note":"本项等候期为 180 日。"}],"cp":[]},{"id":"SC17","name":"妥瑞症","aliases":["妥瑞症"],"sun":[{"name":"妥瑞症","level":"child","page":6,"rate":5,"note":"本项等候期为 180 日。"}],"cp":[]},{"id":"SC18","name":"严重哮喘","aliases":["严重哮喘","嚴重哮喘"],"sun":[{"name":"严重哮喘","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"严重哮喘","level":"child","page":7}]},{"id":"SC19","name":"严重儿童肺炎","aliases":["严重儿童肺炎","嚴重兒童肺炎","严重肺炎","嚴重肺炎","儿童肺炎","兒童肺炎"],"sun":[{"name":"严重肺炎","level":"child","page":6,"rate":25,"note":"本项保障年龄为 6 个月至 17 岁。本项等候期为 90 日。"}],"cp":[]},{"id":"SC20","name":"须要手术之关节脱位","aliases":["须要手术之关节脱位","須要手術之關節脫位"],"sun":[{"name":"须要手术之关节脱位","level":"child","page":6,"rate":10,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC21","name":"须要手术之骨折","aliases":["须要手术之骨折","須要手術之骨折"],"sun":[{"name":"须要手术之骨折","level":"child","page":6,"rate":10,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC22","name":"昆虫叮咬引起中毒","aliases":["昆虫叮咬引起中毒","昆蟲叮咬引起中毒"],"sun":[{"name":"昆虫叮咬引起中毒","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC23","name":"出血性登革热","aliases":["出血性登革热","出血性登革熱"],"sun":[{"name":"出血性登革热","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"出血性登革热","level":"child","page":7}]},{"id":"SC24","name":"肾小球肾炎合并肾病","aliases":["肾小球肾炎合并肾病","腎小球腎炎合併腎病"],"sun":[{"name":"肾小球肾炎合并肾病","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC25","name":"儿童胰岛素依赖型糖尿病","aliases":["儿童胰岛素依赖型糖尿病","兒童胰島素依賴型糖尿病","1型糖尿病","一型糖尿病","IDDM","胰岛素依赖型糖尿病（IDDM）","胰島素依賴型糖尿病（IDDM）","胰岛素依赖型糖尿病","胰島素依賴型糖尿病"],"sun":[{"name":"胰岛素依赖型糖尿病（IDDM）","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"胰岛素依赖型糖尿病","level":"child","page":7}]},{"id":"SC26","name":"川崎病","aliases":["川崎病"],"sun":[{"name":"川崎病","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"川崎病","level":"child","page":7}]},{"id":"SC27","name":"风湿热合并心瓣膜损害","aliases":["风湿热合并心瓣膜损害","風溼熱合並心瓣膜損害","风湿性心瓣疾病","風溼性心瓣疾病","風濕性心瓣疾病"],"sun":[{"name":"风湿热合并心瓣膜损害","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"风湿性心瓣疾病","level":"child","page":7}]},{"id":"SC28","name":"严重过敏反应","aliases":["严重过敏反应","嚴重過敏反應"],"sun":[{"name":"严重过敏反应","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC29","name":"严重食物中毒","aliases":["严重食物中毒","嚴重食物中毒"],"sun":[{"name":"严重食物中毒","level":"child","page":6,"rate":25,"note":"本项保障年龄为 6 个月至 17 岁。本项等候期为 90 日。"}],"cp":[]},{"id":"SC30","name":"严重手足口病","aliases":["严重手足口病","嚴重手足口病"],"sun":[{"name":"严重手足口病","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC31","name":"疫苗接种严重不良反应","aliases":["疫苗接种严重不良反应","疫苗接種嚴重不良反應"],"sun":[{"name":"疫苗接种严重不良反应","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[]},{"id":"SC32","name":"威尔逊病","aliases":["威尔逊病","威爾遜病","肝豆状核变性","肝豆狀核變性","威尔森氏症","威爾森氏症"],"sun":[{"name":"威尔逊病","level":"child","page":6,"rate":25,"note":"本项等候期为 90 日。"}],"cp":[{"name":"威尔逊病","level":"child","page":7}]},{"id":"CM26","name":"视神经萎缩","aliases":["视神经萎缩","視神經萎縮"],"sun":[],"cp":[{"name":"视神经萎缩","level":"major","page":6}]},{"id":"CM30","name":"原发性侧索硬化症","aliases":["原发性侧索硬化症","原發性側索硬化症"],"sun":[],"cp":[{"name":"原发性侧索硬化症","level":"major","page":6}]},{"id":"CM32","name":"进行性肌肉萎缩症","aliases":["进行性肌肉萎缩症","進行性肌肉萎縮症"],"sun":[],"cp":[{"name":"进行性肌肉萎缩症","level":"major","page":6}]},{"id":"CM34","name":"脊髓肌肉萎缩症","aliases":["脊髓肌肉萎缩症","脊髓肌肉萎縮症"],"sun":[],"cp":[{"name":"脊髓肌肉萎缩症","level":"major","page":6}]},{"id":"CM42","name":"溶血性链球菌引致之坏疽","aliases":["溶血性链球菌引致之坏疽","溶血性鏈球菌引致之壞疽"],"sun":[],"cp":[{"name":"溶血性链球菌引致之坏疽","level":"major","page":6}]},{"id":"CM45","name":"骨髓纤维化","aliases":["骨髓纤维化","骨髓纖維化"],"sun":[],"cp":[{"name":"骨髓纤维化","level":"major","page":6}]},{"id":"CM46","name":"严重支气管扩张","aliases":["严重支气管扩张","嚴重支氣管擴張","支扩","支擴","支气管扩张","支氣管擴張"],"sun":[],"cp":[{"name":"严重支气管扩张","level":"major","page":6}]},{"id":"CM48","name":"严重肺气肿","aliases":["严重肺气肿","嚴重肺氣腫","肺气肿","肺氣腫"],"sun":[],"cp":[{"name":"严重肺气肿","level":"major","page":6}]},{"id":"CM70","name":"严重银屑病关节炎","aliases":["严重银屑病关节炎","嚴重銀屑病關節炎","银屑病关节炎","銀屑病關節炎","牛皮癣关节炎","牛皮癬關節炎","严重牛皮癣关节炎","嚴重牛皮癬關節炎"],"sun":[],"cp":[{"name":"严重牛皮癣关节炎","level":"major","page":6}]},{"id":"CM72","name":"完全及永久伤残","aliases":["完全及永久伤残","完全及永久傷殘","全残","全殘","完全永久伤残","完全永久傷殘","TPD"],"sun":[],"cp":[{"name":"完全及永久伤残","level":"major","page":6,"note":"本项为已届 16 至 75 岁期间保障。"}]},{"id":"CE9","name":"次级严重心脏病","aliases":["次级严重心脏病","次級嚴重心臟病"],"sun":[],"cp":[{"name":"次级严重心脏病","level":"early","page":7}]},{"id":"CE17","name":"早期认知障碍症（包括早期亚尔兹默氏症）","aliases":["早期认知障碍症（包括早期亚尔兹默氏症）","早期認知障礙症（包括早期亞爾茲默氏症）"],"sun":[],"cp":[{"name":"早期认知障碍症（包括早期亚尔兹默氏症）","level":"early","page":7}]},{"id":"CE21","name":"次级严重克雅二氏症","aliases":["次级严重克雅二氏症","次級嚴重克雅二氏症"],"sun":[],"cp":[{"name":"次级严重克雅二氏症","level":"early","page":7}]},{"id":"CE25","name":"次级严重重症肌无力症","aliases":["次级严重重症肌无力症","次級嚴重重症肌無力症"],"sun":[],"cp":[{"name":"次级严重重症肌无力症","level":"early","page":7}]},{"id":"CE27","name":"粟粒性肺结核","aliases":["粟粒性肺结核","粟粒性肺結核"],"sun":[],"cp":[{"name":"粟粒性肺结核","level":"early","page":7}]},{"id":"CE33","name":"慢性肺病","aliases":["慢性肺病"],"sun":[],"cp":[{"name":"慢性肺病","level":"early","page":7}]},{"id":"CE40","name":"单肾切除手术","aliases":["单肾切除手术","單腎切除手術"],"sun":[],"cp":[{"name":"单肾切除手术","level":"early","page":7}]},{"id":"CE51","name":"脊髓炎","aliases":["脊髓炎"],"sun":[],"cp":[{"name":"脊髓炎","level":"early","page":7}]},{"id":"CC7","name":"大理石骨病（骨质石化病）","aliases":["大理石骨病（骨质石化病）","大理石骨病（骨質石化病）"],"sun":[],"cp":[{"name":"大理石骨病（骨质石化病）","level":"child","page":7}]},{"id":"special-cancer","name":"特定癌症（白血病、淋巴瘤、脑癌、骨癌）","aliases":["特定癌症","白血病","淋巴瘤","脑癌","腦癌","骨癌","血癌","癌症加额","癌症加額"],"sun":[{"name":"符合定义的癌症","level":"major","page":25},{"name":"特定癌症额外保障","level":"additional","page":24,"note":"达到特定癌症定义时，额外赔原保额 50%（5 万美元保额例为 25,000 美元），该项至 100 岁，限赔一次。"}],"cp":[{"name":"癌症（按癌症条款判断）","level":"major","page":6}],"note":"此行为癌症条款交叉索引。太保手册以「癌症」列项，诊断须符合保单定义。"}]};
+const illnessIndex = createIllnessIndex(illnessData);
+const diseaseQuery = $('diseaseQuery');
+const diseaseLevel = $('diseaseLevel');
+const diseaseBatchSize = 16;
+let diseaseLimit = diseaseBatchSize;
+
+function diseaseNode(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function diseaseSource(company, page) {
+  const source = diseaseNode('a', '手册第 ' + page + ' 页');
+  source.dataset.pdf = company + '-ci';
+  source.href = illnessData.companies[company].book + '#page=' + page;
+  source.target = '_blank';
+  source.rel = 'noopener';
+  return source;
+}
+
+function diseaseCell(company, items) {
+  const cell = diseaseNode('td');
+  if (!items.length) {
+    cell.append(diseaseNode('span', '手册未单列', 'disease-unlisted'));
+    return cell;
+  }
+  for (const item of items) {
+    const benefit = diseaseNode('div', '', 'disease-benefit');
+    benefit.append(diseaseNode('strong', illnessIndex.levels[item.level]), diseaseNode('p', item.name));
+    const summary = item.level === 'major'
+      ? (company === 'sun' ? '基本 50,000 美元，首 10 年示例 75,000 美元。' : '基本 50,000 美元，首 10 年基础示例 75,000 美元。获升级时为 90,000 或 100,000 美元。')
+      : item.level === 'early'
+        ? (company === 'sun' ? '25% · 12,500 美元' : '20% · 10,000 美元')
+        : item.level === 'child'
+          ? item.rate
+            ? item.rate + '% · ' + fmt(item.rate * 500) + ' 美元'
+            : '20% · 10,000 美元'
+          : illnessIndex.payment(company, item);
+    benefit.append(diseaseNode('p', summary, 'disease-amount'));
+    if (item.note && item.level !== 'additional') benefit.append(diseaseNode('p', item.note, 'disease-note'));
+    if (item.level !== 'additional') {
+      const more = diseaseNode('details', '', 'disease-payment');
+      more.append(diseaseNode('summary', '赔付条件'), diseaseNode('p', illnessIndex.payment(company, item)));
+      benefit.append(more);
+    }
+    benefit.append(diseaseSource(company, item.page));
+    cell.append(benefit);
+  }
+  return cell;
+}
+
+function renderDiseases() {
+  const matches = illnessIndex.search(diseaseQuery.value, diseaseLevel.value);
+  const display = matches.slice(0, diseaseLimit);
+  $('diseaseStatus').textContent = '共 ' + matches.length + ' 条对照' + (matches.length > display.length ? '，显示前 ' + display.length + ' 条' : '');
+  $('diseaseEmpty').hidden = Boolean(matches.length);
+  $('diseaseTable').hidden = !matches.length;
+  $('diseaseMore').hidden = matches.length <= display.length;
+  $('diseaseReset').disabled = !diseaseQuery.value && !diseaseLevel.value;
+  const body = $('diseaseRows');
+  body.replaceChildren(...display.map(row => {
+    const entry = diseaseNode('tr');
+    const label = diseaseNode('th', row.name);
+    label.scope = 'row';
+    if (row.note) label.append(diseaseNode('small', row.note));
+    entry.append(label, ...illnessIndex.companies.map(company => diseaseCell(company, row[company])));
+    return entry;
+  }));
+  if (state.page === 'sun-cpic') activateDocumentLinks(body);
+}
+
+function updateDiseases() {
+  diseaseLimit = diseaseBatchSize;
+  renderDiseases();
+}
+
+diseaseQuery.addEventListener('input', updateDiseases);
+diseaseLevel.addEventListener('change', updateDiseases);
+$('diseaseReset').addEventListener('click', () => {
+  diseaseQuery.value = '';
+  diseaseLevel.value = '';
+  updateDiseases();
+  diseaseQuery.focus();
+});
+$('diseaseMore').addEventListener('click', () => {
+  diseaseLimit += diseaseBatchSize;
+  renderDiseases();
+});
+for (const button of document.querySelectorAll('button[data-disease]')) {
+  button.addEventListener('click', () => {
+    diseaseQuery.value = button.dataset.disease;
+    diseaseLevel.value = '';
+    updateDiseases();
+    diseaseQuery.focus();
+  });
+}
+const requestedDisease = new URLSearchParams(location.search).get('illness');
+if (requestedDisease) diseaseQuery.value = requestedDisease.slice(0, 60);
+renderDiseases();
+
 function openLinkedPage() {
  const id=location.hash.slice(1);
- if (id === 'sun-benefits') {
-  selectPage('critical');
+ const anchorPage=id === 'disease-search' ? 'sun-cpic' : id === 'sun-benefits' ? 'critical' : null;
+ if (anchorPage) {
+  selectPage(anchorPage);
   requestAnimationFrame(() => $(id).scrollIntoView({block:'start',behavior:'instant'}));
   return;
  }
